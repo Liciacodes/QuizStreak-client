@@ -8,46 +8,53 @@ import { StreakHistory } from "./pages/streak";
 import { Leaderboard } from "./pages/LeaderBoard";
 
 function AppRoutes() {
-const {isLoggedIn} = useAuth()
+  const { isLoggedIn } = useAuth();
 
   return (
- 
-   <Routes>
-    <Route path="/" 
-    element={<Navigate to={isLoggedIn ? '/quiz' : '/login'} replace />}/>
-    <Route path="/login" element={<LoginPage/>}/>
-    <Route path="/register" element={<RegisterPage/>}/>
-    <Route path="/leaderboard" element={
-      <ProtectedRoute>
-        <Leaderboard/>
-      </ProtectedRoute>
-    }/>
-    <Route path="/streak" element={
-      <ProtectedRoute>
-        <StreakHistory/>
-      </ProtectedRoute>
-    }/>
-    <Route path="/quiz" element={
-      <ProtectedRoute>
-        <QuizPage/>
-     
-      </ProtectedRoute>
-    }/>
-   </Routes>
-  
+    <Routes>
+      <Route
+        path="/"
+        element={<Navigate to={isLoggedIn ? "/quiz" : "/login"} replace />}
+      />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+
+      <Route
+        path="/streak"
+        element={
+          <ProtectedRoute>
+            <StreakHistory />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/leaderboard"
+        element={
+          <ProtectedRoute>
+            <Leaderboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/quiz"
+        element={
+          <ProtectedRoute>
+            <QuizPage />
+          </ProtectedRoute>
+        }
+      />
+    </Routes>
   );
 }
 
-
-
-function App()  {
+function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-      <AppRoutes/>
+        <AppRoutes />
       </BrowserRouter>
     </AuthProvider>
-  )
+  );
 }
 
 export default App;

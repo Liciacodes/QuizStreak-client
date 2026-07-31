@@ -46,6 +46,7 @@ function QuizPage() {
   const [result, setResult] = useState<{
     isCorrect: boolean;
     correctAnswer: string;
+    explanation: string;
     streak: number;
   } | null>(null);
 
@@ -125,6 +126,7 @@ function QuizPage() {
   const displayResult = result || {
     isCorrect: quizData?.isCorrect ?? false,
     correctAnswer: quizData?.correctAnswer ?? "",
+    explanation: quizData?.explanation ?? "",
     streak: quizData?.streak ?? 0,
   };
 
@@ -331,6 +333,11 @@ function QuizPage() {
                           {displayResult.correctAnswer}
                         </span>
                       </p>
+                      {displayResult.explanation && (
+                        <p className="text-xs text-gray-400 mt-2 leading-relaxed">
+                          {displayResult.explanation}
+                        </p>
+                      )}
                     </div>
 
                     {/* Integrated Streak History Widget */}

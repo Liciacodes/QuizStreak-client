@@ -1,8 +1,8 @@
 import axios from "axios";
 
-// const API_BASE_URL = 'https://quizstreak-api.onrender.com';
+const API_BASE_URL = 'https://quizstreak-api.onrender.com';
 
-const API_BASE_URL = 'http://localhost:3000';
+// const API_BASE_URL = 'http://localhost:3000';
 
 const api = axios.create({
     baseURL: API_BASE_URL
@@ -23,6 +23,7 @@ export interface TodayQuizResponse {
     questionId?: string;
     options?: string[];
     correctAnswer?: string;
+    explanation?: string;
     isCorrect?: boolean;
     streak?: number;
     freezeUsed?: boolean;
@@ -32,6 +33,7 @@ export interface TodayQuizResponse {
 export interface SubmitAnswerResponse {
     isCorrect: boolean;
     correctAnswer: string;
+    explanation: string;
     streak: number;
     freezeUsed: boolean;
 }
